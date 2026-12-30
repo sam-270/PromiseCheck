@@ -1,5 +1,7 @@
 # PromiseCheck — Do Reviews Back Up Product Promises?
 
+**Live App:** https://promisecheck.streamlit.app/
+
 PromiseCheck compares the promises written on Amazon product pages (the bullet points) against what real customer reviews actually say.
 
 Instead of only reading a single star rating, PromiseCheck checks **each promise one by one** and labels it as:
