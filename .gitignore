@@ -1,0 +1,23 @@
+# Raw downloaded dataset files (too large for GitHub)
+data/raw_downloads/
+*.jsonl.gz
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Model / HuggingFace local caches if stored locally
+.cache/
+
+# OS files
+.DS_Store
+Thumbs.db
