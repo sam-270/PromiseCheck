@@ -137,6 +137,11 @@ Evaluated on the exact same stratified **225 train / 75 test** split (`seed=42`)
 **Why the Streamlit app uses `Rating + DistilBERT Sentiment`:**
 On a laptop CPU (no GPU), `facebook/bart-large-mnli` took `145.59s` for just `96` rows (projected `~171 min` for all `6,773` pairs). Running an ablation showed `Rating + DistilBERT Sentiment` matched/beat `NLI + Rating + Sentiment` (`61.33%` vs `58.67%` test accuracy; `62.00%` vs `61.33%` cross-category mean) while scoring all `5,405` unique review sentences in about 3 minutes (`195.2s`).
 
+### Why 3-Class Accuracy Plateaus at ~62% (Diagnostic Check)
+- **Swapping models does not break the ceiling on 300 rows:** Tested `RandomForest` (`62.33%`), `GradientBoosting` (`63.00%`), `SVM` (`61.67%–62.00%`), `TF-IDF + numeric` (`61.67%`), and word-overlap features (`61.00%`) using 5-fold cross-validation across all `300` rows — all plateaued around `60%–63%` (current app model: **`62.33%`**).
+- **Binary agree-vs-disagree is already strong:** Removing `unrelated` (`213` rows), the exact same `Rating + DistilBERT Sentiment` model reaches **`85.19%` test accuracy (`86.39%` 5-fold CV)**.
+- **Even high cosine similarity does not filter `unrelated` sentences:** Mean `cosine_sim` is virtually identical across all three classes (`contradicts: 0.535`, `unrelated: 0.537`, `supports: 0.539`), and even above `0.65` similarity, `31.2%` of pairs are still `unrelated` — because sharing product words (*"hair cutting cape"*) does not confirm a specific claim (*"water-repellent"*).
+
 ### Verdict Breakdown Across All `149` Products (`725` Matched Claims)
 - **Claim status rules:**
   - Fewer than `5` matched sentences or fewer than `3` agreeing/disagreeing → **Not enough evidence** (`48` claims)
